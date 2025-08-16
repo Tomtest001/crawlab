@@ -1,6 +1,12 @@
 FROM crawlabteam/crawlab-backend:latest AS backend-build
 
-FROM crawlabteam/crawlab-frontend:latest AS frontend-build
+# build frontend
+FROM node:18-alpine AS frontend-build
+WORKDIR /app
+COPY frontend/package.json frontend/pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY frontend/ ./
+RUN pnpm run build:docker
 
 FROM crawlabteam/crawlab-public-plugins:latest AS public-plugins-build
 
